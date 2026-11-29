@@ -8,7 +8,7 @@ import {
 import { clearUserId } from '../slices/user.slice';
 
 const rawBaseQuery = fetchBaseQuery({
-  baseUrl: import.meta.env.VITE_API_URL,
+  baseUrl: import.meta.env.VITE_API_URL ?? '/api',
   credentials: 'include',
 });
 
