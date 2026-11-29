@@ -42,3 +42,20 @@ Client at `localhost:4200`, API at `localhost:3000`.
 The image-to-nonogram generator (`nonogram-spring-api`) is a separate service and isn't part of this compose file — start it on the same `nonogram-network` if you want puzzle creation to work. The rest of the app runs without it.
 
 For local (non-Docker) dev you'll need Postgres and an `.env` in `apps/server/` — see `docker-compose.yml` for the expected variables.
+
+## Deploying to Vercel
+
+One Vercel project serves both apps: the client as static files and the NestJS API as a Vercel Function at `/api` (`api/index.js` → `dist/apps/server/vercel.js`). Build settings live in `vercel.json`, so import the repo with the Root Directory left at the repo root.
+
+Environment variables for the project:
+
+| Variable                         | Value                                                                                                  |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `DATABASE_URL`                   | Postgres connection string (added automatically when you connect a Neon database from the Storage tab) |
+| `JWT_SECRET`                     | any long random string, e.g. `openssl rand -base64 48`                                                 |
+| `KEY`                            | AES-256 key, `openssl rand -base64 32`                                                                 |
+| `JWT_EXPIRATION_TIME_IN_SECONDS` | e.g. `3600`                                                                                            |
+| `BCRYPT_SALT`                    | e.g. `10`                                                                                              |
+| `URL_TO_ALGORITHM`               | optional, URL of the `nonogram-spring-api` generator                                                   |
+
+The client calls the API on the same origin (`/api`), so the auth cookie works without CORS setup.
