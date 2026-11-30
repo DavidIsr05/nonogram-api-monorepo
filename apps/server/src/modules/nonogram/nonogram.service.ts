@@ -105,10 +105,16 @@ export class NonogramService {
 
   async generateNonogramResponse(generateNonogramDto) {
     const url = process.env.URL_TO_ALGORITHM;
+    // Bearer token for a private generator host (e.g. a private Hugging Face Space).
+    const token = process.env.URL_TO_ALGORITHM_TOKEN;
     try {
       this.logger.log('Sending nonogram generate request to external API');
       const responseFromApi = await this.httpService
-        .post(url, generateNonogramDto)
+        .post(
+          url,
+          generateNonogramDto,
+          token ? { headers: { Authorization: `Bearer ${token}` } } : undefined
+        )
         .pipe(map((response) => response.data));
       this.logger.log('Recieved response from external API successfully', {
         responseFromApi,

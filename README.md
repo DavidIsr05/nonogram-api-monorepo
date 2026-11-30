@@ -57,5 +57,6 @@ Environment variables for the project:
 | `JWT_EXPIRATION_TIME_IN_SECONDS` | e.g. `3600`                                                                                            |
 | `BCRYPT_SALT`                    | e.g. `10`                                                                                              |
 | `URL_TO_ALGORITHM`               | optional, URL of the `nonogram-spring-api` generator                                                   |
+| `URL_TO_ALGORITHM_TOKEN`         | optional, sent as `Authorization: Bearer` to the generator (needed for a private Hugging Face Space)   |
 
 The client calls the API on the same origin (`/api`), so the auth cookie works without CORS setup.
